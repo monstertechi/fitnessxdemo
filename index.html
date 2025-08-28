@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FITNESS X TRACKER</title>
+    <style>
+        /* General Styling */
+        html {
+            scroll-behavior: smooth; /* Smooth scrolling for anchor links */
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #000; /* Black background for premium look */
+            color: #f5f5f5; /* Light text color */
+            line-height: 1.6;
+            overflow-x: hidden; /* Prevent horizontal scroll */
+        }
+
+        .container {
+            max-width: 960px; /* Slightly wider container */
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 40px 0 20px;
+            background-color: #1a1a1a;
+            border-bottom: 3px solid #00BCD4; /* Cyan accent */
+            box-shadow: 0 5px 15px rgba(0, 188, 212, 0.3); /* Stronger cyan shadow */
+            /* Removed position: sticky; so it scrolls with the page */
+            z-index: 1000;
+        }
+
+        header h1 {
+            margin: 10px 0;
+            font-size: 3.2em; /* Larger title */
+            color: #00BCD4; /* Cyan color for title */
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(0, 188, 212, 0.6);
+        }
+
+        header p {
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            color: #ccc;
+        }
+
+        /* Slider */
+        .slider-container {
+            width: 100%;
+            height: 280px; /* Slightly taller slider */
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 30px;
+            box-shadow: 0 0 20px rgba(0, 188, 212, 0.4);
+            border-radius: 10px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .slider {
+            display: flex;
+            width: 500%; /* For 5 slides */
+            height: 100%;
+            transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Smoother transition */
+        }
+
+        .slide {
+            width: 20%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5em; /* Larger slide text */
+            color: white;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.8);
+            position: relative;
+        }
+        /* Overlay for better text readability on slides */
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4); /* Dark overlay */
+        }
+        .slide span {
+            position: relative;
+            z-index: 1; /* Keep text above overlay */
+        }
+
+        /* Example slide backgrounds - Using unsplash for better variety */
+        .slide:nth-child(1) { background-image: url('https://source.unsplash.com/900x280/?fitness,gym'); }
+        .slide:nth-child(2) { background-image: url('https://source.unsplash.com/900x280/?healthy-food,diet'); }
+        .slide:nth-child(3) { background-image: url('https://source.unsplash.com/900x280/?running,sport'); }
+        .slide:nth-child(4) { background-image: url('https://source.unsplash.com/900x280/?yoga,meditation'); }
+        .slide:nth-child(5) { background-image: url('https://source.unsplash.com/900x280/?mountains,success'); }
+
+        /* Navigation */
+        nav {
+            background-color: #222;
+            padding: 10px 0;
+            border-radius: 10px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 15px rgba(0, 188, 212, 0.2);
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            border: 1px solid #333; /* Subtle border */
+        }
+
+        nav a {
+            color: #f5f5f5;
+            text-decoration: none;
+            padding: 15px 25px; /* More padding */
+            margin: 5px;
+            border-radius: 8px;
+            transition: background-color 0.4s ease, color 0.4s ease, transform 0.3s ease;
+            font-weight: bold;
+            flex-grow: 1;
+            text-align: center;
+            position: relative; /* For the active indicator */
+            overflow: hidden;
+        }
+
+        nav a:hover {
+            background-color: #00ACC1; /* Slightly darker cyan on hover */
+            color: #1a1a1a;
+            transform: translateY(-3px); /* Lift effect on hover */
+            box-shadow: 0 6px 12px rgba(0, 188, 212, 0.4);
+        }
+
+        nav a.active {
+            background-color: #00BCD4; /* Cyan on active */
+            color: #1a1a1a;
+            transform: scale(1.05); /* Slightly larger when active */
+            box-shadow: 0 0 20px rgba(0, 188, 212, 0.6);
+        }
+        /* Active indicator underline */
+        nav a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background-color: #00BCD4; /* Cyan underline */
+            transform: scaleX(1);
+            transition: transform 0.3s ease-in-out;
+        }
+        nav a:not(.active)::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background-color: #00BCD4;
+            transform: scaleX(0); /* Hidden when not active */
+            transition: transform 0.3s ease-in-out;
+        }
+        nav a:hover::after {
+            transform: scaleX(1); /* Show underline on hover */
+        }
+
+
+        /* Section Content */
+        .content-section {
+            background-color: #1a1a1a;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 188, 212, 0.2);
+            display: none; /* Hidden by default, JS will show active */
+            animation: fadeIn 0.8s ease-out; /* Fade-in animation for sections */
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .content-section h2 {
+            color: #00BCD4;
+            border-bottom: 2px solid #333;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+            font-size: 2.2em;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-shadow: 0 0 5px rgba(0, 188, 212, 0.4);
+        }
+        .content-section h2 .fas {
+            font-size: 0.9em;
+        }
+
+        /* Form Styling (Profile) */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: #ccc;
+            font-size: 1.1em;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="number"],
+        .form-group select {
+            width: calc(100% - 24px); /* Account for padding and border */
+            padding: 12px;
+            border: 1px solid #444;
+            border-radius: 8px;
+            background-color: #2a2a2a;
+            color: #f5f5f5;
+            font-size: 1em;
+            box-sizing: border-box;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .form-group input[type="text"]:focus,
+        .form-group input[type="number"]:focus,
+        .form-group select:focus {
+            border-color: #00BCD4;
+            box-shadow: 0 0 8px rgba(0, 188, 212, 0.5);
+            outline: none;
+        }
+
+        .form-group input[type="text"]::placeholder,
+        .form-group input[type="number"]::placeholder {
+            color: #888;
+        }
+
+        .form-group button {
+            background-color: #00BCD4;
+            color: #1a1a1a;
+            border: none;
+            padding: 14px 30px; /* Larger button */
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.2em;
+            font-weight: bold;
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 188, 212, 0.3);
+        }
+
+        .form-group button:hover {
+            background-color: #00ACC1; /* Slightly darker cyan */
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 188, 212, 0.5);
+        }
+
+        /* Dashboard Summary */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); /* Slightly wider cards */
+            gap: 25px; /* Increased gap */
+            margin-top: 20px;
+        }
+
+        .summary-card {
+            background-color: #2a2a2a;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0, 188, 212, 0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .summary-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 188, 212, 0.3);
+        }
+
+        .summary-card .icon {
+            font-size: 3em; /* Larger icons */
+            color: #00BCD4;
+            margin-bottom: 10px;
+            text-shadow: 0 0 8px rgba(0, 188, 212, 0.6);
+        }
+
+        .summary-card .value {
+            font-size: 2.5em; /* Larger values */
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 5px;
+        }
+
+        .summary-card .label {
+            font-size: 1em;
+            color: #ccc;
+        }
+        .dashboard-date {
+            font-size: 1.1em;
+            color: #999;
+            margin-top: 15px;
+        }
+
+        /* Calorigram */
+        /* Boost message removed as per request */
+
+        .meal-item {
+            background-color: #2a2a2a;
+            padding: 18px 25px;
+            margin-bottom: 18px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0, 188, 212, 0.1);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .meal-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 12px rgba(0, 188, 212, 0.2);
+        }
+
+        .meal-item-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .meal-item-icon {
+            font-size: 1.5em;
+            color: #4DD0E1; /* Lighter cyan for meal icons */
+        }
+
+        .meal-item span {
+            font-size: 1.15em; /* Slightly larger text */
+            color: #fff;
+        }
+
+        .meal-item .recommended-cal {
+            color: #4DD0E1; /* Lighter cyan for recommended cal */
+            font-weight: bold;
+        }
+
+        .add-button {
+            background: none;
+            border: 2px solid #00BCD4;
+            color: #00BCD4;
+            font-size: 1.6em; /* Larger plus sign */
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+        }
+
+        .add-button:hover {
+            background-color: #00BCD4;
+            color: #1a1a1a;
+            transform: scale(1.1);
+            box-shadow: 0 0 10px rgba(0, 188, 212, 0.5);
+        }
+        .add-button:active {
+            transform: scale(0.9);
+        }
+
+        /* Water Section */
+        .water-intake-display {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .water-intake-display .icon {
+            font-size: 3.5em; /* Larger icon */
+            color: #00BCD4;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(0, 188, 212, 0.7);
+        }
+
+        .water-intake-display .value {
+            font-size: 2.8em; /* Larger value */
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 5px;
+        }
+
+        .water-progress-bar {
+            width: 90%; /* Wider progress bar */
+            background-color: #333;
+            border-radius: 20px; /* More rounded */
+            height: 30px; /* Taller */
+            margin: 20px auto;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid #444;
+        }
+
+        .water-progress-fill {
+            height: 100%;
+            width: 0%;
+            background-color: #00BCD4;
+            border-radius: 20px;
+            transition: width 0.5s ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1a1a1a;
+            font-weight: bold;
+            font-size: 1.1em;
+            white-space: nowrap;
+        }
+        .water-progress-fill.full {
+            background-color: #4DD0E1; /* Lighter cyan when full */
+        }
+
+        .water-cups-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(70px, 1fr)); /* Better responsive grid */
+            gap: 20px;
+            margin-top: 30px;
+            margin-bottom: 30px;
+        }
+
+        .water-cup {
+            background-color: #2a2a2a;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+            position: relative;
+            height: 90px; /* Slightly taller for visual appeal */
+            display: flex;
+            align-items: flex-end;
+            overflow: hidden;
+            border: 1px solid #333;
+        }
+        .water-cup:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 188, 212, 0.2);
+        }
+
+        .water-cup.filled {
+            background-color: #00BCD4; /* Cyan when filled */
+            border-color: #00ACC1;
+            box-shadow: 0 0 15px rgba(0, 188, 212, 0.5);
+        }
+
+        .water-cup-fill {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(0, 188, 212, 0.7);
+            height: 0%;
+            transition: height 0.4s ease-in-out;
+        }
+        .water-cup.filled .water-cup-fill {
+             height: 100%;
+        }
+        .water-cup-icon {
+            position: absolute; /* Changed to absolute to float above fill */
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+            font-size: 2.8em; /* Larger icon */
+            color: #4DD0E1; /* Lighter cyan icon */
+            transition: color 0.3s ease;
+        }
+        .water-cup.filled .water-cup-icon {
+            color: #1a1a1a; /* Darker icon when filled */
+        }
+
+
+        .reset-button {
+            background-color: #e74c3c; /* Red for reset */
+            color: #fff;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.2em;
+            font-weight: bold;
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+            display: block;
+            margin: 0 auto;
+            box-shadow: 0 4px 10px rgba(231, 76, 60, 0.3);
+        }
+
+        .reset-button:hover {
+            background-color: #c0392b;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(231, 76, 60, 0.5);
+        }
+
+        /* Sleep Section */
+        .sleep-tracker-display {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .sleep-tracker-display .icon {
+            font-size: 3.5em;
+            color: #00BCD4;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(0, 188, 212, 0.7);
+        }
+
+        .sleep-timer {
+            font-size: 4em; /* Very large timer */
+            font-family: 'Consolas', monospace; /* Monospace for timer clarity */
+            font-weight: bold;
+            color: #fff;
+            margin: 25px 0;
+            background-color: #2a2a2a;
+            padding: 20px 30px;
+            border-radius: 12px;
+            display: inline-block;
+            min-width: 300px;
+            box-shadow: 0 0 15px rgba(0, 188, 212, 0.3);
+            letter-spacing: 2px;
+        }
+
+        .sleep-buttons button {
+            background-color: #00BCD4;
+            color: #1a1a1a;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.2em;
+            font-weight: bold;
+            margin: 0 15px; /* More space between buttons */
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 188, 212, 0.3);
+        }
+
+        .sleep-buttons button:hover {
+            background-color: #00ACC1;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 188, 212, 0.5);
+        }
+        .sleep-buttons button:disabled {
+            background-color: #444;
+            color: #888;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .sleep-quality-message {
+            margin-top: 30px;
+            font-size: 1.3em;
+            color: #e74c3c; /* Red for poor sleep */
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .sleep-quality-good-message {
+            margin-top: 30px;
+            font-size: 1.3em;
+            color: #4DD0E1; /* Lighter cyan for good sleep */
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        /* History (Weekly Stats & Macro Balance) */
+        .stats-card {
+            background-color: #2a2a2a;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 188, 212, 0.2);
+        }
+
+        .stats-card h3 {
+            color: #00BCD4;
+            margin-top: 0;
+            margin-bottom: 25px;
+            font-size: 1.8em;
+            border-bottom: 1px solid #333;
+            padding-bottom: 15px;
+        }
+        .stats-card p {
+            font-size: 1.1em;
+            color: #ccc;
+        }
+
+        .weekly-graph-container {
+            margin-top: 30px;
+            position: relative;
+            height: 250px; /* Taller graph */
+            background-color: #3a3a3a;
+            border-radius: 8px;
+            padding: 15px 10px 40px 40px; /* Padding for Y-axis labels */
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5); /* Inner shadow for depth */
+        }
+        /* Y-axis labels and lines */
+        .graph-y-label {
+            position: absolute;
+            left: 5px;
+            color: #ccc;
+            font-size: 0.9em;
+            transform: translateY(50%); /* Align text to the line */
+            border-bottom: 1px dashed #555;
+            width: calc(100% - 50px); /* Extends across the graph */
+            text-align: right;
+            padding-right: 5px;
+            pointer-events: none; /* Don't interfere with clicks */
+        }
+        .graph-y-label span {
+            position: absolute;
+            left: -35px; /* Position the actual text */
+            bottom: -8px; /* Adjust verti
